@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Contact Vinay Kalra</title>
+<link rel="stylesheet" href="site.css"><style>
+form { max-width: 38rem; display: grid; gap: .5rem; padding: 1.5rem; background: #19232e; border: 1px solid #536575; border-radius: .8rem; }
+input, textarea, button { font: inherit; padding: .65rem; border: 1px solid #8799a8; border-radius: .3rem; }
+input, textarea { width: 100%; background: #10161d; color: #f5f2e9; margin-bottom: .7rem; }
+textarea { resize: vertical; }
+button { justify-self: start; background: #a8d9ff; color: #10161d; cursor: pointer; }
+:where(input,textarea,button):focus-visible { outline: 3px solid #ffcc85; outline-offset: 3px; }
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="./">Vinay Kalra</a><nav aria-label="Main"><a href="./">Home</a>
+<a href="publications.html">Publications</a>
+<a href="projects.html">Code &amp; Projects</a>
+<a href="./#research">Research &amp; Development</a></nav></header>
+<main id="main">
+<h1>Contact me</h1>
+<p>Have a question about my writing, code, or BotCommand? Send me a message here.</p>
+<form method="post" action="https://formspree.io/f/FORM_ID">
+<label for="name">Your name (optional)</label>
+<input id="name" name="name" autocomplete="name">
+<label for="email">Your email (required)</label>
+<input id="email" name="email" type="email" autocomplete="email" required>
+<label for="message">Message (required)</label>
+<textarea id="message" name="message" rows="6" required></textarea>
+<button type="submit">Send message</button>
+</form></main>
+<footer><a href="https://www.linkedin.com/in/vinaysecurity/">LinkedIn</a><a href="https://github.com/vkalra">GitHub</a><a href="contact.html" aria-current="page">Contact me</a></footer>
+</body></html>
