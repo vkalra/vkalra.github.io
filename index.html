@@ -2,13 +2,35 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
 <title>Vinay Kalra | Principal Security &amp; IAM Architect</title>
-<link rel="stylesheet" href="site.css"></head>
+<link rel="stylesheet" href="site.css"><style>
+.sections .panel { display: flex; flex-direction: column; min-width: 0; background: #19232e; border: 1px solid #536575; border-radius: .8rem; padding: clamp(1rem, 3vw, 2rem); }
+.panel h2 { padding-bottom: 1rem; }
+.panel li { border-top: 1px solid #41505e; margin: 0; padding: .8rem 0; }
+.panel li a { font-weight: 600; }
+.panel small { display: block; color: #bbd3e1; }
+.panel ul { margin-bottom: 1rem; }
+.panel .more { align-self: flex-start; margin-top: auto; padding: .35rem 0; }
+</style></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="./">Vinay Kalra</a><nav aria-label="Main"><a href="./" aria-current="page">Home</a>
 <a href="publications.html">Publications</a>
 <a href="projects.html">Code &amp; Projects</a></nav></header>
 <main id="main"><div class="hero"><p class="role">Principal Security &amp; IAM Architect</p><h1>Vinay Kalra</h1><p class="lead">I design how people and applications gain access to enterprise systems. I write about what I learn and share the tools I build along the way.</p></div>
-<div class="sections"><section id="articles"><h2><a href="publications.html">Publications</a></h2><p>Field notes on identity federation, cloud security and recovering missing audit logs.</p></section>
-<section><h2><a href="projects.html">Code &amp; Projects</a></h2><p>Working examples of federation automation, OAuth device authorization and identity APIs.</p></section></div></main>
+<div class="sections">
+<section class="panel" id="articles" aria-labelledby="articles-title">
+<h2 id="articles-title">Publications</h2>
+<ul><li><a href="https://www.ateam-oracle.com/the-case-of-the-missing-audit-data">The case of the missing audit data…</a><time datetime="2026-07-24">July 24, 2026</time></li>
+<li><a href="https://www.ateam-oracle.com/executing-compute-runcommand-in-bulk">Executing Compute ‘RunCommand’ in bulk</a><time datetime="2026-05-05">May 5, 2026</time></li>
+<li><a href="https://www.ateam-oracle.com/integrating-oci-opensearch-with-oci-streaming">Integrating OCI OpenSearch with OCI Streaming</a><time datetime="2026-04-10">April 10, 2026</time></li></ul>
+<a class="more" href="publications.html">All publications <span aria-hidden="true">→</span></a>
+</section>
+<section class="panel" id="projects" aria-labelledby="projects-title">
+<h2 id="projects-title">Code &amp; Projects</h2>
+<ul><li><a href="https://github.com/vkalra/setupFed">Identity federation automation</a><small>Python repository</small></li>
+<li><a href="https://gist.githubusercontent.com/vkalra/fc730a9862be21f6a847591b81cb2807/raw/854b8d9f7cd7ceffd9b365e38f3f496d67c3283c/gistfile1.txt">OAuth device authorization</a><small>Excel VBA source</small></li>
+<li><a href="https://gist.githubusercontent.com/vkalra/24fb4fc1db981c81fcd69d6afeb72b3b/raw/70d8cb6464b8267af3932bd396ceae7cdfcb19b1/extract_oci_policies.py">OCI IAM policies</a><small>Python source</small></li></ul>
+<a class="more" href="projects.html">All code and projects <span aria-hidden="true">→</span></a>
+</section>
+</div></main>
 <footer><a href="https://www.linkedin.com/in/vinaysecurity/">LinkedIn</a><a href="https://github.com/vkalra">GitHub</a></footer>
 </body></html>
