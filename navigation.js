@@ -141,19 +141,22 @@ function display() {
     return;
   }
   document.title = view.title + " | Vinay Kalra";
-  const external = link(view.date ? "Open original article ↗" : "Open source file ↗", view.source);
-  external.target = "_blank";
-  external.rel = "noopener noreferrer";
   reader.append(element("h1", view.title));
   if (view.date) reader.append(element("p", "Oracle A-Team Chronicles · " + view.date));
-  reader.append(element("p", view.description), external);
-  if (view.date) {
-    const frame = document.createElement("iframe");
-    frame.title = view.title;
-    frame.src = view.source;
-    reader.append(frame);
-  } else {
-    showSource(view.source);
+  reader.append(element("p", view.description));
+  if (view.source) {
+    const external = link(view.date ? "Open original article ↗" : "Open source file ↗", view.source);
+    external.target = "_blank";
+    external.rel = "noopener noreferrer";
+    reader.append(external);
+    if (view.date) {
+      const frame = document.createElement("iframe");
+      frame.title = view.title;
+      frame.src = view.source;
+      reader.append(frame);
+    } else {
+      showSource(view.source);
+    }
   }
   window.scrollTo(0, 0);
   reader.focus({ preventScroll: true });
@@ -167,13 +170,21 @@ narrow.addEventListener("change", updateLayout);
 updateLayout();
 
 async function buildMenu() {
+  const posts = group("My Post");
+  for (const number of [1, 2]) {
+    const key = "post-" + number;
+    const title = "Post " + number;
+    views.set(key, { title, description: "Coming soon." });
+    posts.append(link(title, "./#" + key));
+  }
+
   const research = group("Research & Development");
   research.append(link("BotCommand", "projects.html#botcommand"));
   const about = menu.querySelector('a[href="./"]');
   const codeLink = menu.querySelector('a[href="projects.html"]');
   const archiveLink = menu.querySelector('a[href="publications.html"]');
   const [code, archive] = await Promise.allSettled([page("projects.html"), page("publications.html")]);
-  menu.replaceChildren(about, research,
+  menu.replaceChildren(about, posts, research,
     code.status === "fulfilled" ? projects(code.value) : codeLink,
     archive.status === "fulfilled" ? publications(archive.value) : archiveLink);
   window.addEventListener("hashchange", display);
