@@ -170,23 +170,18 @@ narrow.addEventListener("change", updateLayout);
 updateLayout();
 
 async function buildMenu() {
-  const posts = group("My Post");
-  for (const number of [1, 2]) {
-    const key = "post-" + number;
-    const title = "Post " + number;
-    views.set(key, { title, description: "Coming soon." });
-    posts.append(link(title, "./#" + key));
+  for (const post of menu.querySelectorAll("#posts a")) {
+    views.set(post.hash.slice(1), { title: post.textContent, description: "Coming soon." });
   }
 
   const research = group("Research & Development");
   research.append(link("BotCommand", "projects.html#botcommand"));
-  const about = menu.querySelector('a[href="./"]');
+  menu.querySelector('a[href="projects.html#botcommand"]').replaceWith(research);
   const codeLink = menu.querySelector('a[href="projects.html"]');
   const archiveLink = menu.querySelector('a[href="publications.html"]');
   const [code, archive] = await Promise.allSettled([page("projects.html"), page("publications.html")]);
-  menu.replaceChildren(about, posts, research,
-    code.status === "fulfilled" ? projects(code.value) : codeLink,
-    archive.status === "fulfilled" ? publications(archive.value) : archiveLink);
+  if (code.status === "fulfilled") codeLink.replaceWith(projects(code.value));
+  if (archive.status === "fulfilled") archiveLink.replaceWith(publications(archive.value));
   window.addEventListener("hashchange", display);
   display();
 }

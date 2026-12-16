@@ -15,12 +15,17 @@ button { justify-self: start; background: #a8d9ff; color: #10161d; cursor: point
   <button id="toggle" aria-controls="menu" aria-expanded="false" hidden>☰ Menu</button>
   <nav id="menu" aria-label="Main">
     <a href="./">About</a>
+    <details id="posts" open>
+      <summary>My Post</summary>
+      <a href="./#post-1">Post 1</a>
+      <a href="./#post-2">Post 2</a>
+    </details>
     <a href="projects.html#botcommand">Research &amp; Development</a>
     <a href="projects.html">Code &amp; Projects</a>
     <a href="publications.html">Publications</a>
   </nav>
 </aside>
-<script src="navigation.js?v=reader" defer></script>
+<script src="navigation.js?v=posts-open" defer></script>
 <main id="main">
 <h1>Contact me</h1>
 <p>Have a question about my writing, code, or BotCommand? Send me a message here.</p>

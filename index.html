@@ -9,12 +9,17 @@
   <button id="toggle" aria-controls="menu" aria-expanded="false" hidden>☰ Menu</button>
   <nav id="menu" aria-label="Main">
     <a href="./" aria-current="page">About</a>
+    <details id="posts" open>
+      <summary>My Post</summary>
+      <a href="./#post-1">Post 1</a>
+      <a href="./#post-2">Post 2</a>
+    </details>
     <a href="projects.html#botcommand">Research &amp; Development</a>
     <a href="projects.html">Code &amp; Projects</a>
     <a href="publications.html">Publications</a>
   </nav>
 </aside>
-<script src="navigation.js?v=reader" defer></script>
+<script src="navigation.js?v=posts-open" defer></script>
 <main id="main"><div class="hero"><p class="role">Principal Security &amp; IAM Architect</p><h1>Vinay Kalra</h1>
   <section class="bio" aria-labelledby="bio-title">
     <h2 id="bio-title">Bio</h2>
