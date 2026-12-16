@@ -2,12 +2,21 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
 <title>Code &amp; Projects | Vinay Kalra</title>
-<link rel="stylesheet" href="site.css"></head>
+<link rel="stylesheet" href="site.css?v=sidebar"></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="./">Vinay Kalra</a><nav aria-label="Main"><a href="./">Home</a>
-<a href="publications.html">Publications</a>
-<a href="projects.html" aria-current="page">Code &amp; Projects</a>
-<a href="./#research">Research &amp; Development</a></nav></header>
+<aside>
+  <button id="toggle" aria-controls="menu" aria-expanded="false" hidden>☰ Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="./">About</a>
+    <a href="projects.html#botcommand">Research &amp; Development</a>
+    <a href="projects.html" aria-current="page">Code &amp; Projects</a>
+    <a href="publications.html">Publications</a>
+    <a href="https://www.linkedin.com/in/vinaysecurity/" class="secondary">LinkedIn</a>
+    <a href="https://github.com/vkalra">GitHub</a>
+    <a href="contact.html">Contact me</a>
+  </nav>
+</aside>
+<script src="navigation.js" defer></script>
 <main id="main"><h1>Code &amp; Projects</h1><p class="lead">Code I’ve written to connect identity providers, recover audit logs and automate OCI operations.</p>
 <section class="project"><h2>Identity federation automation</h2><p>Python automation that configures SAML federation and SCIM integration between OCI Identity Domains and providers such as Okta and Microsoft Entra ID.</p><a href="https://github.com/vkalra/setupFed">Explore the setupFed repository</a></section>
 <section class="project"><h2>OAuth device authorization</h2><p>This Excel VBA example directs the user to sign in through a browser, then polls the OAuth token endpoint.</p><a href="https://gist.githubusercontent.com/vkalra/fc730a9862be21f6a847591b81cb2807/raw/854b8d9f7cd7ceffd9b365e38f3f496d67c3283c/gistfile1.txt">Read the VBA source</a></section>
@@ -19,5 +28,5 @@
 <p>My planned Auth0 integration will let me investigate how to limit the tools and APIs the agent can call in each case.</p>
 <p>BotCommand is a private project. <a href="https://www.linkedin.com/in/vinaysecurity/">Contact me on LinkedIn to discuss access.</a></p>
 </section></main>
-<footer><a href="https://www.linkedin.com/in/vinaysecurity/">LinkedIn</a><a href="https://github.com/vkalra">GitHub</a><a href="contact.html">Contact me</a></footer>
+
 </body></html>
