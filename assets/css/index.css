@@ -1,0 +1,2 @@
+.hero h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+  .hero .role { margin: .45rem 0 0; }

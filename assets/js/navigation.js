@@ -43,7 +43,7 @@ function group(title) {
 }
 
 async function page(path) {
-  if (location.pathname.endsWith("/" + path)) return original;
+  if (location.pathname === path) return original;
   const response = await fetch(path);
   if (!response.ok) throw new Error(path);
   const doc = new DOMParser().parseFromString(await response.text(), "text/html");
@@ -59,13 +59,13 @@ function entry(parent, source, title, key, path, description, date) {
 
 function publications(content) {
   const section = group("Publications");
-  section.append(link("All publications", "publications.html"));
+  section.append(link("All publications", "/pages/publications.html"));
   for (const year of content.querySelectorAll(".year")) {
     const folder = group(year.querySelector("h2").textContent);
     for (const post of year.querySelectorAll("li")) {
       const source = post.querySelector("a");
       const slug = new URL(source.href).pathname.split("/").filter(Boolean).pop();
-      entry(folder, source, source.textContent, slug, "publications.html",
+      entry(folder, source, source.textContent, slug, "/pages/publications.html",
         source.dataset.overview, post.querySelector("time").textContent);
     }
     section.append(folder);
@@ -75,15 +75,15 @@ function publications(content) {
 
 function projects(content) {
   const section = group("Code & Projects");
-  section.append(link("All projects", "projects.html"));
-  section.append(link("Identity federation automation", "projects.html#federation"));
+  section.append(link("All projects", "/pages/projects.html"));
+  section.append(link("Identity federation automation", "/pages/projects.html#federation"));
   for (const project of content.querySelectorAll(".project")) {
     const scripts = project.querySelectorAll('a[href^="https://gist.githubusercontent.com/"]');
     for (const source of scripts) {
       const key = new URL(source.href).pathname.split("/").pop();
       const title = scripts.length > 1 ? source.textContent.replace("Read the ", "") : project.querySelector("h2").textContent;
       entry(section, source, title.charAt(0).toUpperCase() + title.slice(1),
-        key, "projects.html", project.querySelector("p").textContent);
+        key, "/pages/projects.html", project.querySelector("p").textContent);
     }
   }
   return section;
@@ -175,11 +175,11 @@ async function buildMenu() {
   }
 
   const research = group("Research & Development");
-  research.append(link("BotCommand", "projects.html#botcommand"));
-  menu.querySelector('a[href="projects.html#botcommand"]').replaceWith(research);
-  const codeLink = menu.querySelector('a[href="projects.html"]');
-  const archiveLink = menu.querySelector('a[href="publications.html"]');
-  const [code, archive] = await Promise.allSettled([page("projects.html"), page("publications.html")]);
+  research.append(link("BotCommand", "/pages/projects.html#botcommand"));
+  menu.querySelector('a[href="/pages/projects.html#botcommand"]').replaceWith(research);
+  const codeLink = menu.querySelector('a[href="/pages/projects.html"]');
+  const archiveLink = menu.querySelector('a[href="/pages/publications.html"]');
+  const [code, archive] = await Promise.allSettled([page("/pages/projects.html"), page("/pages/publications.html")]);
   if (code.status === "fulfilled") codeLink.replaceWith(projects(code.value));
   if (archive.status === "fulfilled") archiveLink.replaceWith(publications(archive.value));
   window.addEventListener("hashchange", display);
