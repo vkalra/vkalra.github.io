@@ -12,7 +12,7 @@ body {
   margin: 0 auto;
   width: min(80rem, 93%);
   display: grid;
-  grid-template-columns: 14rem minmax(0, 1fr);
+  grid-template-columns: clamp(16rem, 26vw, 21rem) minmax(0, 1fr);
   gap: clamp(1.5rem, 3vw, 3rem);
 }
 aside {
@@ -57,8 +57,7 @@ h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); letter-spacing: -.045em; }
 .role { margin: 0 0 1rem; }
 p { max-width: 64ch; }
 .lead { font-size: 1.2rem; max-width: 53ch; }
-.sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1rem; }
-.sections section, .project, .year { border-top: 1px solid #53616e; padding: 1.6rem 0; }
+.project, .year { border-top: 1px solid #53616e; padding: 1.6rem 0; }
 h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
 .yearnav { margin: 2rem 0; }
 .year { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; }
@@ -69,8 +68,41 @@ time { display: block; font-size: .94rem; }
   body { display: block; width: 90%; }
   aside { position: static; max-height: none; padding: 1rem 0 0; }
   main { padding-top: 1.5rem; }
-  .sections { grid-template-columns: 1fr; }
 }
 .skip { position: absolute; left: -999rem; }
 .skip:focus { left: 1rem; z-index: 2; background: #10161d; padding: .5rem; }
 @media (max-width: 36rem) { .year { grid-template-columns: 1fr; } }
+
+#menu summary {
+  cursor: pointer;
+  padding: .65rem .45rem;
+  margin: .3rem;
+  color: #d8e5ef;
+  line-height: 1.4;
+}
+#menu summary::marker { color: #a8d9ff; }
+#menu summary:focus-visible { outline: 3px solid #ffcc85; }
+#menu details[open] > summary { color: white; font-weight: bold; }
+#menu details details, #menu details a { margin-left: 1rem; }
+#menu details a { font-size: .95rem; padding: .5rem .7rem; overflow-wrap: anywhere; }
+#menu details details a { border-left-color: #41505e; }
+#menu details details a[aria-current] { border-color: #a8d9ff; }
+#menu summary:hover { text-decoration: underline; }
+.reader h1 { font-size: clamp(1.9rem, 4vw, 3rem); overflow-wrap: anywhere; }
+.reader :is(iframe, pre) {
+  width: 100%;
+  display: block;
+  margin-top: 1rem;
+  border: 1px solid #536575;
+  border-radius: .5rem;
+  background: #151f2b;
+}
+.reader iframe { height: 75vh; background: white; }
+.reader pre { overflow: auto; padding: 1rem; max-height: 72vh; font-size: .94rem; }
+.reader:focus { outline: none; }
+@media (max-width: 48rem) {
+  #menu details details, #menu details a { margin-left: .5rem; }
+  .reader iframe { height: 70vh; }
+}
+
+.project[hidden] { display: none; }
