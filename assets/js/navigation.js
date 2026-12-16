@@ -109,8 +109,16 @@ function notebook(content) {
   section.id = "posts";
   section.open = true;
   section.append(link("All posts", notebookPath));
+  const index = content.querySelector(".notebook-index ul");
+  if (index) index.replaceChildren();
   for (const post of content.querySelectorAll("article.notebook-post[id]")) {
-    section.append(link(post.querySelector("h2").textContent, notebookPath + "#" + post.id));
+    const title = post.querySelector("h2").textContent;
+    section.append(link(title, notebookPath + "#" + post.id));
+    if (index) {
+      const item = document.createElement("li");
+      item.append(link(title, "#" + post.id));
+      index.append(item);
+    }
   }
   return section;
 }
@@ -123,7 +131,8 @@ function display() {
   }
   const posts = original.querySelectorAll(".notebook-post");
   const selectedPost = Array.from(posts).find(post => post.id === key);
-  for (const post of posts) post.hidden = Boolean(selectedPost && post !== selectedPost);
+  const index = original.querySelector(".notebook-index");
+  if (index) index.hidden = Boolean(selectedPost);
   const view = views.get(key);
   const selectedProject = ["botcommand", "federation"].includes(key);
   for (const project of original.querySelectorAll(".project")) {
