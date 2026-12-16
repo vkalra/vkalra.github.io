@@ -34,7 +34,10 @@ a:hover { color: white; }
   text-decoration: none;
   border-left: 3px solid transparent;
 }
-#menu .secondary { margin-top: 2rem; }
+.bio { margin-top: 1.5rem; }
+.bio p { max-width: 70ch; margin: .75rem 0; }
+.profile-links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.profile-links a { padding-block: .5rem; }
 #menu a[aria-current] {
   border-color: #a8d9ff;
   background: #1c3041;
