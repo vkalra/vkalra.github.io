@@ -102,8 +102,28 @@ async function showSource(url) {
   }
 }
 
+const notebookPath = "/pages/notebook.html";
+
+function notebook(content) {
+  const section = group("Architect’s Notebook");
+  section.id = "posts";
+  section.open = true;
+  section.append(link("All posts", notebookPath));
+  for (const post of content.querySelectorAll("article.notebook-post[id]")) {
+    section.append(link(post.querySelector("h2").textContent, notebookPath + "#" + post.id));
+  }
+  return section;
+}
+
 function display() {
   const key = location.hash.slice(1);
+  if (["/", "/index.html"].includes(location.pathname) && /^post-[12]$/.test(key)) {
+    location.replace(notebookPath + location.hash);
+    return;
+  }
+  const posts = original.querySelectorAll(".notebook-post");
+  const selectedPost = Array.from(posts).find(post => post.id === key);
+  for (const post of posts) post.hidden = Boolean(selectedPost && post !== selectedPost);
   const view = views.get(key);
   const selectedProject = ["botcommand", "federation"].includes(key);
   for (const project of original.querySelectorAll(".project")) {
@@ -116,10 +136,10 @@ function display() {
   original.hidden = Boolean(view);
   reader.hidden = !view;
   reader.replaceChildren();
-  document.title = originalTitle;
+  document.title = selectedPost ? selectedPost.querySelector("h2").textContent + " | " + originalTitle : originalTitle;
   for (const item of menu.querySelectorAll("a")) {
     const here = location.pathname.replace(/index\.html$/, "");
-    const current = item.pathname === here && item.hash === (view || ["botcommand", "federation"].includes(key) ? location.hash : "");
+    const current = item.pathname === here && item.hash === (view || selectedPost || selectedProject ? location.hash : "");
     if (!current) {
       item.removeAttribute("aria-current");
       continue;
@@ -136,7 +156,7 @@ function display() {
   }
   if (!view) {
     const target = document.getElementById(key);
-    if (selectedProject) window.scrollTo(0, 0);
+    if (selectedProject || selectedPost) window.scrollTo(0, 0);
     else if (target && original.contains(target)) target.scrollIntoView();
     return;
   }
@@ -170,16 +190,17 @@ narrow.addEventListener("change", updateLayout);
 updateLayout();
 
 async function buildMenu() {
-  for (const post of menu.querySelectorAll("#posts a")) {
-    views.set(post.hash.slice(1), { title: post.textContent, description: "Coming soon." });
-  }
-
   const research = group("Research & Development");
   research.append(link("BotCommand", "/pages/projects.html#botcommand"));
   menu.querySelector('a[href="/pages/projects.html#botcommand"]').replaceWith(research);
   const codeLink = menu.querySelector('a[href="/pages/projects.html"]');
   const archiveLink = menu.querySelector('a[href="/pages/publications.html"]');
-  const [code, archive] = await Promise.allSettled([page("/pages/projects.html"), page("/pages/publications.html")]);
+  const [code, archive, notes] = await Promise.allSettled([
+    page("/pages/projects.html"),
+    page("/pages/publications.html"),
+    page(notebookPath)
+  ]);
+  if (notes.status === "fulfilled") menu.querySelector("#posts").replaceWith(notebook(notes.value));
   if (code.status === "fulfilled") codeLink.replaceWith(projects(code.value));
   if (archive.status === "fulfilled") archiveLink.replaceWith(publications(archive.value));
   window.addEventListener("hashchange", display);

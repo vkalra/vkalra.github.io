@@ -127,3 +127,5 @@ time { display: block; font-size: .94rem; }
 }
 
 .project[hidden] { display: none; }
+
+.notebook-post { margin-top: 2rem; border-top: 1px solid #53616e; padding-top: 1.5rem; }
