@@ -125,7 +125,7 @@ function notebook(content) {
 
 function display() {
   const key = location.hash.slice(1);
-  if (["/", "/index.html"].includes(location.pathname) && /^post-[12]$/.test(key)) {
+  if (["/", "/index.html"].includes(location.pathname) && key === "post-2") {
     location.replace(notebookPath + location.hash);
     return;
   }
